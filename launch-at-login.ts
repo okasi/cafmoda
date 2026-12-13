@@ -62,7 +62,7 @@ export class LaunchAtLogin {
     if (!this.#appPath) {
       throw new Error("Launch at Login is available in the packaged app");
     }
-    const helper = `${this.#appPath}/Contents/MacOS/cafmoda-anti-sleep`;
+    const helper = `${this.#appPath}/Contents/MacOS/cafmoda`;
     await Deno.stat(helper);
     const plist = `<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">

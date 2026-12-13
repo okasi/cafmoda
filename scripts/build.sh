@@ -16,7 +16,7 @@ PLIST="$PAYLOAD_APP/Contents/Info.plist"
 BUNDLE="$STAGING/packaged/Cafmoda.app"
 mkdir -p "$BUNDLE/Contents/MacOS" "$BUNDLE/Contents/Resources"
 xcrun clang -fobjc-arc -fblocks -Wall -Wextra -Werror -framework Cocoa \
-  native/login-item.m -o "$BUNDLE/Contents/MacOS/cafmoda-anti-sleep"
+  native/login-item.m -o "$BUNDLE/Contents/MacOS/cafmoda"
 cp "$PLIST" "$BUNDLE/Contents/Info.plist"
 cp "$PAYLOAD_APP/Contents/Resources/AppIcon.icns" "$BUNDLE/Contents/Resources/"
 # System tar handles xz on macOS; recipients need no extra decompressor.

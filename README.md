@@ -155,7 +155,7 @@ separate menu bar icon. See [launch-at-login.ts](launch-at-login.ts),
 [sudo-permissions.ts](sudo-permissions.ts) for the other integrations.
 
 Login startup uses `~/Library/LaunchAgents/dev.osim.cafmoda.login.plist` and the
-bundled `cafmoda-anti-sleep` helper. Existing enabled entries migrate on
+bundled `cafmoda` helper. Existing enabled entries migrate on
 startup.
 
 ## Troubleshooting and contributing

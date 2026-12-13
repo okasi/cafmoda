@@ -13,7 +13,7 @@ async function withHome(test: (home: string) => Promise<void>): Promise<void> {
 async function makeApp(path: string): Promise<void> {
   await Deno.mkdir(`${path}/Contents/MacOS`, { recursive: true });
   await Deno.writeTextFile(`${path}/Contents/MacOS/laufey_webview`, "");
-  await Deno.writeTextFile(`${path}/Contents/MacOS/cafmoda-anti-sleep`, "");
+  await Deno.writeTextFile(`${path}/Contents/MacOS/cafmoda`, "");
 }
 
 Deno.test("login startup persists and produces a valid plist for the outer app", async () => {
@@ -35,7 +35,7 @@ Deno.test("login startup persists and produces a valid plist for the outer app",
     const plist = JSON.parse(new TextDecoder().decode(result.stdout));
     assert.deepEqual(plist, {
       Label: "dev.osim.cafmoda.login",
-      ProgramArguments: [`${app}/Contents/MacOS/cafmoda-anti-sleep`],
+      ProgramArguments: [`${app}/Contents/MacOS/cafmoda`],
       RunAtLoad: true,
       LimitLoadToSessionType: "Aqua",
     });
@@ -70,13 +70,33 @@ Deno.test("startup migrates the generic open entry and preserves the enabled cho
     await login.updateRegistration();
     assert.equal(await login.isEnabled(), true);
     const migrated = await Deno.readTextFile(path);
-    assert.ok(migrated.includes("cafmoda-anti-sleep"));
+    assert.ok(migrated.includes("cafmoda"));
     assert.ok(!migrated.includes("/usr/bin/open"));
     const entries = await Array.fromAsync(Deno.readDir(directory));
     assert.equal(entries.length, 1);
     await login.setEnabled(false);
     await login.updateRegistration();
     assert.equal(await login.isEnabled(), false);
+  });
+});
+
+Deno.test("startup migrates the previous helper name", async () => {
+  await withHome(async (home) => {
+    const app = `${home}/Cafmoda.app`;
+    await makeApp(app);
+    const login = new LaunchAtLogin(home, app);
+    await login.setEnabled(true);
+    const path = `${home}/Library/LaunchAgents/dev.osim.cafmoda.login.plist`;
+    const current = await Deno.readTextFile(path);
+    await Deno.writeTextFile(
+      path,
+      current.replace(
+        "/Contents/MacOS/cafmoda",
+        "/Contents/MacOS/cafmoda-anti-sleep",
+      ),
+    );
+    await login.updateRegistration();
+    assert.equal(await Deno.readTextFile(path), current);
   });
 });
 
